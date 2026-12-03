@@ -1,0 +1,400 @@
+<title>UFM Observability Breakdown</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: one reading column (~44rem) with figures breaking out to ~62rem; findings and a scorecard up front, then one section per thesis section. */
+:root {
+  --bg: #f5f7f8; --surface: #ffffff; --fg: #15212b; --muted: #586876; --rule: #d8e0e5;
+  --accent: #0d7f86; --meter: #b8640f; --standin: #a8385a; --chip-bg: #e9eff2;
+  --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e151b; --surface: #16212a; --fg: #e3e9ed; --muted: #95a5b2; --rule: #26333e;
+  --accent: #42b9c0; --meter: #e59a4e; --standin: #e07a98; --chip-bg: #1d2a34; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0e151b; --surface: #16212a; --fg: #e3e9ed; --muted: #95a5b2; --rule: #26333e;
+  --accent: #42b9c0; --meter: #e59a4e; --standin: #e07a98; --chip-bg: #1d2a34; color-scheme: dark }
+
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.62;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+main { max-width: 62rem; margin: 0 auto; padding-block: 3rem 5rem; display: grid; gap: 3.25rem; }
+.col { max-width: 44rem; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 4.5vw, 2.9rem); font-weight: 700; letter-spacing: -0.015em; }
+h2 { font-size: 1.6rem; font-weight: 600; }
+h3 { font-size: 1.1rem; font-weight: 600; }
+p { margin: 0; }
+.stack { display: grid; gap: 1rem; }
+.eyebrow { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.lede { font-size: 1.12rem; color: var(--fg); }
+.muted { color: var(--muted); }
+code, .m { font-family: var(--mono); font-size: 0.88em; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+header.top { display: grid; gap: 1.1rem; border-bottom: 1px solid var(--rule); padding-bottom: 2rem; }
+.meta { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; }
+
+nav.toc ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.35rem 1.5rem; }
+nav.toc a { text-decoration: none; color: var(--fg); border-bottom: 1px solid var(--rule); display: flex; gap: 0.6rem; padding: 0.3rem 0; }
+nav.toc a span { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); min-width: 2.2rem; padding-top: 0.15rem; }
+nav.toc a:hover { color: var(--accent); }
+
+section { display: grid; gap: 1.25rem; scroll-margin-top: 1rem; }
+section > .head { display: grid; gap: 0.4rem; }
+
+.eq { font-family: var(--mono); font-size: 0.95rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 0.8rem 1rem; overflow-x: auto; white-space: nowrap; }
+
+figure { margin: 0; display: grid; gap: 0.6rem; }
+figure .plate { background: #ffffff; border: 1px solid var(--rule); border-radius: 8px; padding: 0.75rem; overflow-x: auto; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; min-width: 36rem; }
+figure.narrow .plate { max-width: 40rem; }
+figure.narrow img { min-width: 0; }
+figcaption { font-size: 0.9rem; color: var(--muted); max-width: 46rem; }
+figcaption b { color: var(--fg); font-weight: 600; }
+
+.note { border-left: 3px solid var(--standin); background: var(--surface); padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; font-size: 0.95rem; display: grid; gap: 0.5rem; }
+.note strong { color: var(--standin); }
+.note.ok { border-left-color: var(--accent); } .note.ok strong { color: var(--accent); }
+
+.tablewrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; min-width: 44rem; }
+th, td { text-align: left; padding: 0.5rem 0.8rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+tr.grp td { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: var(--bg); padding-top: 0.7rem; }
+tr:last-child td { border-bottom: 0; }
+td.n { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chip { display: inline-block; font-family: var(--mono); font-size: 0.72rem; padding: 0.1rem 0.5rem; border-radius: 99px; background: var(--chip-bg); white-space: nowrap; }
+.chip.ok { color: var(--accent); }
+.chip.diff { color: var(--meter); }
+.chip.issue { color: var(--standin); font-weight: 600; }
+.chip.none { color: var(--muted); }
+
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; }
+.summary div { border-top: 2px solid var(--rule); padding-top: 0.6rem; display: grid; gap: 0.2rem; align-content: start; }
+.summary .big { font-family: var(--display); font-size: 1.9rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.summary div.ok { border-color: var(--accent); } .summary div.ok .big { color: var(--accent); }
+.summary div.diff { border-color: var(--meter); } .summary div.diff .big { color: var(--meter); }
+.summary div.issue { border-color: var(--standin); } .summary div.issue .big { color: var(--standin); }
+.summary span { font-size: 0.88rem; color: var(--muted); }
+
+.keyfind { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+.keyfind article { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 1rem 1.1rem; display: grid; gap: 0.45rem; align-content: start; }
+.keyfind article h3 { font-size: 1.02rem; }
+.keyfind article p { font-size: 0.93rem; }
+.keyfind .tag { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.07em; text-transform: uppercase; }
+.keyfind .tag.ok { color: var(--accent); } .keyfind .tag.issue { color: var(--standin); } .keyfind .tag.diff { color: var(--meter); }
+
+ol.plain, ul.plain { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.5rem; }
+.thesis { font-family: var(--display); font-size: 1.2rem; line-height: 1.45; font-weight: 500; border-left: 3px solid var(--accent); padding-left: 1.1rem; }
+footer { border-top: 1px solid var(--rule); padding-top: 1.5rem; font-size: 0.88rem; color: var(--muted); }
+</style>
+
+<main>
+  <header class="top">
+    <p class="eyebrow">MSc thesis · Chapter 5 recreated from the text · 28 Nov 2026</p>
+    <h1>Observability limits of multi-path ultrasonic flow meters</h1>
+    <p class="lede col">I recreated every result in Chapter 5 from the thesis description alone, with no original notebooks, and checked each number. Sections 5.1 to 5.6 reproduce almost entirely, including the Dean-pair geometry the thesis never states. Two findings need action before submission. The swirl reference flow violates the wall condition, which inflates the swirl error and the claim that extra paths do not help. And the streaming section cannot be reproduced from the text, with Table 5.3 internally inconsistent.</p>
+    <div class="meta"><span>Thesis: Observability Limits and Physics-Constrained Correction…, 4 Oct 2026</span><span>code: breakdown/make_figures.py</span></div>
+  </header>
+
+  <section id="findings">
+    <div class="head"><p class="eyebrow">Results at a glance</p><h2>What the recreation found</h2></div>
+    <div class="summary">
+      <div class="ok"><p class="big">25</p><span>scorecard rows reproduced</span></div>
+      <div class="diff"><p class="big">5</p><span>close but not exact, or only partly checkable</span></div>
+      <div class="issue"><p class="big">5</p><span>issues: the swirl wall leak, three streaming values, Table 5.3</span></div>
+      <div><p class="big">3</p><span>not rerun (need network training or an unstated correction)</span></div>
+    </div>
+    <div class="keyfind">
+      <article>
+        <p class="tag ok">Confirmed</p>
+        <h3>The negative results hold</h3>
+        <p>The laminar prior equals the meter at 4, 6, 8 and 10 paths. The null-space field is invisible on every path. Dipole asymmetry and parallel displacement add nothing. Linear pulsation has no mean bias. These are the thesis's structural claims, and each reproduces to machine precision.</p>
+      </article>
+      <article>
+        <p class="tag issue">Redone below</p>
+        <h3>The swirl magnitudes were a modelling artefact</h3>
+        <p>The superposed Lamb–Oseen pair pushes a net cross-flow equal to 8.7% of Q through the pipe wall. A real flow cannot do that. With an impermeable reference flow, swirl at 17.3° adds 0.006–0.54 points to the 4-path error in the thesis orientation, and up to 1.24 points at the worst bend orientation, instead of 9.26. Eight paths keep it within 0.02 points. The revised Table 5.2 and replacement text are in Section 5.5.</p>
+      </article>
+      <article>
+        <p class="tag issue">Needs a specification</p>
+        <h3>Section 5.7 cannot be reproduced from the text</h3>
+        <p>The thesis gives the form of the streaming source but not the oscillating fields that build it. Built from the thesis's own flows, the streaming shape is mis-integrated by +1.41%, not +5.25%. Separately, Table 5.3 implies shape errors of 5.49–5.76% in three rows and 5.25% in the fourth.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="fixes">
+    <div class="head"><p class="eyebrow">Fix pass · 29 Nov 2026</p><h2>What was fixed, and what waits on you</h2></div>
+    <div class="col stack">
+      <p>Fixes went into the thesis doc as 25 suggestion cards and 5 figures. Accept or reject each card in the doc. The figures were inserted directly, because images can't be suggestions.</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Issue</th><th>Fix</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Swirl reference leaks through the wall</td><td>Revised Table 5.2, §2.4, §4.6, §5.5.2–5.5.4, Table 6.1 row, abstract, §1.3, §7.1, §5.6.1</td><td><span class="chip ok">suggested</span></td></tr>
+          <tr><td>§1.1 "up to twenty per cent" and reference 14 unverifiable</td><td>Replaced with Synowiec et al. (2021), <i>Sensors</i> 21(3), 868: errors up to 10.8% within 8D of a 90° bend</td><td><span class="chip ok">suggested</span></td></tr>
+          <tr><td>References 13 and 15 incomplete</td><td>13: Suppl. 1 and DOI 10.1016/j.ultras.2006.05.046. 15: Ren, Zhou, Liu and Liu, <i>Applied Sciences</i> 15(14), 8092. "Note on references" removed.</td><td><span class="chip ok">suggested</span></td></tr>
+          <tr><td>Small numeric issues</td><td>§5.1 64-node residual, §5.2 L2 norm named, §5.4 family amplitude, §5.6.3 8-path value 0.014%</td><td><span class="chip ok">suggested</span></td></tr>
+          <tr><td>Figure placeholders 2.1, 4.1, 5.1, 5.2, 5.3</td><td>Figures inserted above their captions; Figure 5.2 caption updated</td><td><span class="chip ok">done</span></td></tr>
+          <tr><td>Code-reference doc repeats old swirl numbers</td><td>Four suggestion cards</td><td><span class="chip ok">suggested</span></td></tr>
+          <tr><td>§5.5.4 two-field network experiment</td><td>Needs retraining against an impermeable reference; comment left in the doc</td><td><span class="chip diff">open</span></td></tr>
+          <tr><td>§5.7 streaming inherits the wall leak</td><td>Options computed below; comment left in the doc</td><td><span class="chip issue">your call</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="col stack">
+      <h3>§5.7 options</h3>
+      <p>The code-reference doc gives the streaming setup the thesis omits: ŵ₁ = Φ<sub>α</sub>(r)(1 + 0.5 cos θ), with Re<sub>s</sub> = Re·A<sub>axial</sub>·A<sub>secondary</sub>. Only û₁, the oscillating Dean pair, has to change. All rows use α = 16 and are scaled to the thesis's streaming shares, so the Table 5.3 and 5.4 columns compare like for like.</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>û₁ model</th><th>Shape error 4 / 8 paths</th><th>Total error at −30% share</th><th>Fit vs meter, 0.5 / 1 / 2% noise</th><th>Condition no.</th><th>90° phase</th></tr></thead>
+        <tbody>
+          <tr><td>Thesis numbers</td><td class="n">5.25 / 0.84%</td><td class="n">+1.58%</td><td class="n">6.6× / 3.4× / 1.9×</td><td class="n">38.5</td><td class="n">10%</td></tr>
+          <tr><td>Leaking pair (thesis model)</td><td class="n">−3.8 / −0.51%</td><td class="n">+1.13%</td><td class="n">3.6× / 2.0× / 1.3×</td><td class="n">35</td><td class="n">8%</td></tr>
+          <tr><td>Image-vortex pair</td><td class="n">−5.9 / −0.82%</td><td class="n">+1.78%</td><td class="n">5.5× / 2.9× / 1.7×</td><td class="n">41</td><td class="n">3%</td></tr>
+          <tr><td>No-slip pair (recommended)</td><td class="n">−11.0 / −1.44%</td><td class="n">+3.32%</td><td class="n">9.7× / 4.8× / 2.6×</td><td class="n">68</td><td class="n">0.7%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="col muted" style="font-size:0.88rem">The leaking pair reproduces the thesis's condition number, phase ratio and band crossing closely, so the setup is right. The remaining gap in shape error is probably a normalisation or α detail in the lost rung 6 notebook. The meter under-integrates the streaming shape in every case, so Table 5.3's positive total errors are correct. The text's "+5.25 per cent" should say it under-integrates. Every option keeps the thesis's conclusion: several per cent at 4 paths, about 7× less at 8, exact recovery by the fit. Source: <code>breakdown/streaming_options.py</code>.</p>
+  </section>
+
+  <section id="status">
+    <div class="head"><p class="eyebrow">Scorecard</p><h2>Every checkable number in Chapter 5</h2></div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Claim</th><th>Thesis</th><th>Recreated</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="4">5.1 Fully developed turbulent flow</td></tr>
+          <tr><td>Table 5.1: 4 / 6 / 8 / 10 paths</td><td class="n">+0.118 / 0.037 / 0.015 / 0.008%</td><td class="n">+0.1184 / 0.0365 / 0.0152 / 0.0075%</td><td><span class="chip ok">match</span></td></tr>
+          <tr><td>4-path spread over m = 6–10</td><td class="n">0.016 pts</td><td class="n">0.0162 pts</td><td><span class="chip ok">match</span></td></tr>
+          <tr><td>Chord-integration convergence rate</td><td class="n">n^−2.28</td><td class="n">n^−2.27</td><td><span class="chip ok">match</span></td></tr>
+          <tr><td>Residual integration error at 64 nodes</td><td class="n">9.4×10⁻⁶</td><td class="n">1.3×10⁻⁵</td><td><span class="chip diff">close</span></td></tr>
+          <tr class="grp"><td colspan="4">5.2 Laminar prior</td></tr>
+          <tr><td>Fit equals meter at 4, 6, 8, 10 paths</td><td class="n">4×10⁻¹⁶</td><td class="n">≤ 4.4×10⁻¹⁶</td><td><span class="chip ok">match</span></td></tr>
+          <tr><td>Fitted profile error, relative norm</td><td class="n">50%</td><td class="n">0.50 line · 0.44 area</td><td><span class="chip ok">match</span></td></tr>
+          <tr class="grp"><td colspan="4">5.3 Profile asymmetry</td></tr>
+          <tr><td>Dipole asymmetry, any amplitude and axis</td><td class="n">pinned at +0.118%</td><td class="n">+0.1184% at ε = 0.1–0.9</td><td><span class="chip ok">match</span></td></tr>
+          <tr><td>Parallel displacement invisible</td><td class="n">5×10⁻¹¹</td><td class="n">4×10⁻¹⁵</td><td><span class="chip ok">match</span></td></tr>
+          <tr><td>Perpendicular, δ = 0.3R; non-monotone</td><td class="n">+0.276%, peak near 0.3</td><td class="n">+0.2761%, peak at 0.31–0.33</td><td><span class="chip ok">match</span></td></tr>
+          <tr class="grp"><td colspan="4">5.4 Observability limit</td></tr>
+          <tr><td>Null-space path averages</td><td class="n">machine zero</td><td class="n">6×10⁻¹⁶</td><td><span class="chip ok">match</span></td></tr>
+          <tr><td>Error reached by the field family</td><td class="n">up to 0.56%</td><td class="n">0.56% at ε = 0.30</td><td><span class="chip diff">ε range unstated</span></td></tr>
+          <tr><td>Unconstrained networks: bias, scatter</td><td class="n">−0.74%, 0.46%</td><td class="n">—</td><td><span class="chip none">not rerun</span></td></tr>
+          <tr class="grp"><td colspan="4">5.5 Swirl</td></tr>
+          <tr><td>Centred swirl: solid body, narrow and wide vortex</td><td class="n">+0.118%</td><td class="n">+0.1184% each</td><td><span class="chip ok">match</span></td></tr>
+          <tr><td>Table 5.2 at 3.6 / 7.1 / 10.6 / 17.3 / 26.5°</td><td class="n">1.97 / 3.83 / 5.68 / 9.39 / 15.14%</td><td class="n">1.99 / 3.82 / 5.68 / 9.38 / 14.94%</td><td><span class="chip ok">match</span></td></tr>
+          <tr><td>Swirl angle definition (99th percentile)</td><td class="n">17.3°</td><td class="n">17.30°</td><td><span class="chip ok">match</span></td></tr>
+          <tr><td>Conventional swirl number</td><td class="n">≈ 0</td><td class="n">4×10⁻¹⁸</td><td><span class="chip ok">match</span></td></tr>
+          <tr><td>Error linear in tan φ, same slope at 30 / 45 / 60°</td><td class="n">5.564 (normalised)</td><td class="n">9.2585 at all three</td><td><span class="chip ok">match</span></td></tr>
+          <tr><td>8 paths at 17.3°; reduction</td><td class="n">+8.77%; 6.7%</td><td class="n">+8.75%; 6.7%</td><td><span class="chip ok">match</span></td></tr>
+          <tr><td>Crossed paths return the baseline</td><td class="n">exactly</td><td class="n">+0.1184%</td><td><span class="chip ok">match</span></td></tr>
+          <tr><td>Crossed paths, 2% chord offset</td><td class="n">0.023 pts</td><td class="n">0.028 pts</td><td><span class="chip diff">close</span></td></tr>
+          <tr><td>Reference flow is impermeable at the wall</td><td class="n">assumed</td><td class="n">net cross-flow 8.7% of Q</td><td><span class="chip issue">issue</span></td></tr>
+          <tr><td>Two-field networks: +4.79% vs meter +5.68%</td><td class="n">+4.79 / +5.68%</td><td class="n">meter +5.68%</td><td><span class="chip none">network not rerun</span></td></tr>
+          <tr class="grp"><td colspan="4">5.6 Pulsation</td></tr>
+          <tr><td>Bias in the time-averaged flow rate</td><td class="n">0</td><td class="n">4×10⁻¹⁶</td><td><span class="chip ok">match</span></td></tr>
+          <tr><td>Oscillating amplitude, α = 16, 4 paths</td><td class="n">1.73%</td><td class="n">1.734%</td><td><span class="chip ok">match</span></td></tr>
+          <tr><td>Phase error</td><td class="n">up to 0.74°</td><td class="n">0.736° at α = 12</td><td><span class="chip ok">match</span></td></tr>
+          <tr><td>Oscillating amplitude, α = 16, 8 paths</td><td class="n">0.09%</td><td class="n">0.014%</td><td><span class="chip diff">differs</span></td></tr>
+          <tr><td>Weight / chord-average spread, α = 2 and 24</td><td class="n">1.8%, 153%</td><td class="n">1.75%, 152.6%</td><td><span class="chip ok">match</span></td></tr>
+          <tr><td>Physics fit under 1% noise, α = 16</td><td class="n">3.6× better</td><td class="n">3.61× better</td><td><span class="chip ok">match</span></td></tr>
+          <tr><td>Jensen bias with a nonlinear correction</td><td class="n">+3.11% at 0.6</td><td class="n">—</td><td><span class="chip none">correction unstated</span></td></tr>
+          <tr class="grp"><td colspan="4">5.7 Streaming</td></tr>
+          <tr><td>Axisymmetric source vs distorted</td><td class="n">12 orders smaller</td><td class="n">3×10⁻¹² of |S|</td><td><span class="chip ok">match</span></td></tr>
+          <tr><td>Shape mis-integration, 4 / 8 paths</td><td class="n">+5.25 / +0.84%</td><td class="n">+1.41 / +0.11%*</td><td><span class="chip issue">not reproducible</span></td></tr>
+          <tr><td>Streaming at 90° relative phase</td><td class="n">10% of in-phase</td><td class="n">103%*</td><td><span class="chip issue">not reproducible</span></td></tr>
+          <tr><td>Design-matrix condition number</td><td class="n">38.5</td><td class="n">898*</td><td><span class="chip issue">not reproducible</span></td></tr>
+          <tr><td>Table 5.3 total error = share × shape error</td><td class="n">implies 5.25–5.76%</td><td class="n">should be one value</td><td><span class="chip issue">inconsistent</span></td></tr>
+          <tr><td>Band crossing at P ≈ 1.1</td><td class="n">≈ 1.1</td><td class="n">1.13 (from 5.25% and the share law)</td><td><span class="chip ok">match</span></td></tr>
+          <tr><td>Streaming share at the crossing</td><td class="n">8%</td><td class="n">9.3–9.5%</td><td><span class="chip diff">differs</span></td></tr>
+          <tr><td>Two-parameter fit is exact</td><td class="n">exact</td><td class="n">5×10⁻¹⁶</td><td><span class="chip ok">match</span></td></tr>
+          <tr><td>Table 5.4 meter RMS consistent with 1.58% bias</td><td class="n">1.597 / 1.655 / 1.816</td><td class="n">consistent; physics/noise = 0.487</td><td><span class="chip ok">match</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="col muted" style="font-size:0.88rem">*From a streaming source built with the thesis's own ingredients: the α = 16 Womersley mode on the displaced-profile level set (δ = 0.3R along the paths) as ŵ₁, and the Lamb–Oseen pair as û₁. The thesis does not say which fields it used, so these values are not expected to match.</p>
+  </section>
+
+  <nav class="toc" aria-label="Sections">
+    <ol>
+      <li><a href="#s51"><span>5.1</span>Fully developed turbulent flow</a></li>
+      <li><a href="#s52"><span>5.2</span>The laminar prior</a></li>
+      <li><a href="#s53"><span>5.3</span>Profile asymmetry</a></li>
+      <li><a href="#s54"><span>5.4</span>The observability limit</a></li>
+      <li><a href="#s55"><span>5.5</span>Swirl</a></li>
+      <li><a href="#s56"><span>5.6</span>Pulsation</a></li>
+      <li><a href="#s57"><span>5.7</span>Steady streaming</a></li>
+      <li><a href="#edits"><span>→</span>Edits before submission</a></li>
+    </ol>
+  </nav>
+
+  <section id="s51">
+    <div class="head"><p class="eyebrow">Section 5.1 · reproduced</p><h2>Fully developed turbulent flow</h2></div>
+    <div class="col stack">
+      <p>The four paths sit at the roots of U₄, ŷ = ±0.309 and ±0.809, with weights 0.568 and 0.217. A 1/7 power-law profile is integrated to +0.118% at four paths. Table 5.1 reproduces to its last printed digit, and the 4-path error varies by only 0.016 points across m = 6 to 10.</p>
+      <p>The right panel is the convergence study Section 4.2 refers to. With plain Gauss–Legendre along each chord, the integration error falls as n^−2.27 (the thesis gives −2.28). At 64 nodes the residual is 1.3×10⁻⁵, a little above the thesis's 9.4×10⁻⁶, probably because the error is measured differently. The left panel adds a rate the thesis does not report: the path-count error falls with slope −3.19, close to the Gauss–Jacobi prediction −(3 + 2/m).</p>
+    </div>
+    <figure>
+      <div class="plate"><img src="fig/02_convergence.png" alt="Left: log-log flow-rate error against number of paths for power-law profiles, falling algebraically, and a smooth profile falling to round-off. Right: chord-integration error against Gauss–Legendre nodes, a straight line of slope −2.27, 1.3e-5 at 64 nodes."></div>
+      <figcaption><b>Figure 1.</b> Left: path-count convergence, with +0.118% at 4 paths and +0.015% at 8. Right: chord-node convergence. The dashed line is the thesis rate n^−2.28; 48 nodes is the training rule.</figcaption>
+    </figure>
+    <figure>
+      <div class="plate"><img src="fig/01_geometry.png" alt="Pipe cross-section with four chords at ±0.309 and ±0.809, and the chord-length weight curve with 4-path and 8-path quadrature weights as bars."></div>
+      <figcaption><b>Figure 2.</b> Thesis Figure 2.1 placeholder. The geometry forces the rule; the weights are the chord length sampled at the roots of U<sub>n</sub>.</figcaption>
+    </figure>
+  </section>
+
+  <section id="s52">
+    <div class="head"><p class="eyebrow">Section 5.2 · reproduced</p><h2>The laminar prior reproduces the meter</h2></div>
+    <div class="col stack">
+      <p>The weights satisfy wᵢ = 3π/(2(n+1)) · bᵢ, where bᵢ is the parabola's chord average; at n = 4 the ratio is 3π/10 on every path. A one-parameter Poiseuille fit therefore returns the meter's Q exactly. The recreation confirms this at 4, 6, 8 and 10 paths, to 4.4×10⁻¹⁶ or exactly zero. The fitted profile has centreline 1.64 against a true 1.0, and a relative error of 0.50 in the line norm (0.44 in the area norm). Section 5.2's "50 per cent" is the line norm, and the text should say so.</p>
+    </div>
+    <figure>
+      <div class="plate"><img src="fig/03_laminar_prior.png" alt="Left: truth 1/7 profile, the laminar fit with centreline 1.64, and the best parabola. Right: the difference between fit and meter at 4, 6, 8 and 10 paths, all at or below 4.4e-16."></div>
+      <figcaption><b>Figure 3.</b> The fit is pinned to Q, not to the shape. Points on the floor of the right panel are exactly zero.</figcaption>
+    </figure>
+  </section>
+
+  <section id="s53">
+    <div class="head"><p class="eyebrow">Section 5.3 · reproduced</p><h2>Profile asymmetry</h2></div>
+    <div class="col stack">
+      <p>Dipole distortion w₁/₇(1 + εx) or w₁/₇(1 + εy) leaves the reading at exactly +0.118% for every amplitude tested. The displaced-profile model with nested eccentric circles (Section 5.3) reproduces exactly. Displacement along the paths changes no reading (to 4×10⁻¹⁵). Displacement across them peaks at +0.276% near δ = 0.3R and then falls, and 8 paths give +0.019%.</p>
+    </div>
+    <figure>
+      <div class="plate"><img src="fig/05_displaced.png" alt="Left: eccentric profile displaced 0.3R across the paths. Right: error against displacement; parallel lines flat at the baseline, perpendicular 4-path curve peaking at +0.276% near 0.3R."></div>
+      <figcaption><b>Figure 4.</b> Thesis Figure 5.1, second panel. Parallel displacement is invisible to every path; perpendicular displacement stays inside the ±0.5% band.</figcaption>
+    </figure>
+  </section>
+
+  <section id="s54">
+    <div class="head"><p class="eyebrow">Section 5.4 · reproduced</p><h2>The observability limit</h2></div>
+    <div class="col stack">
+      <p>Following the thesis construction, the field (1 − r)^(1/7) · U₄(ŷ) has chord averages that vanish at all four paths (to 6×10⁻¹⁶) but a non-zero flow rate. Adding ε times this field to the 1/7 profile leaves every reading unchanged, so the meter reports the same Q while the true Q moves. The error passes 0.56% at ε = 0.30, and it can go further: ε up to 0.8 keeps the velocity non-negative. Say which ε range the thesis used, so "up to 0.56 per cent" can be checked.</p>
+    </div>
+    <figure>
+      <div class="plate"><img src="fig/04_blind_spot.png" alt="Left: the null-space field, banded with zeros on the four chords. Middle: its chord average, crossing zero exactly at the four path heights. Right: meter error against family amplitude, rising linearly and crossing 0.56% near 0.3."></div>
+      <figcaption><b>Figure 5.</b> The null-space family. Every member gives the same four readings and a different true flow rate.</figcaption>
+    </figure>
+  </section>
+
+  <section id="s55">
+    <div class="head"><p class="eyebrow">Section 5.5 · reproduced, with a modelling issue</p><h2>Swirl</h2></div>
+    <div class="col stack">
+      <p>The thesis models Dean secondary flow as "superposed Lamb–Oseen vortices" but gives no positions or core size. A search over both found one round geometry that reproduces two independent numbers together: vortices at ŷ = ±0.45 with core radius 0.30R. It gives 8.75% at 8 paths (thesis 8.77%) and a 99th-percentile swirl angle of 17.30° (thesis 17.3°). With that geometry fixed, the other four rows of Table 5.2 come out at 1.99, 3.82, 5.68 and 14.94%, against 1.97, 3.83, 5.68 and 15.14%. The error is linear in tan φ, with an identical slope at 30, 45 and 60°. Centred swirl of every kind returns +0.118%, and crossed paths restore the baseline exactly.</p>
+    </div>
+    <div class="note col">
+      <p><strong>The reference flow leaks through the wall.</strong> Superposed Lamb–Oseen vortices do not satisfy no-penetration. At 17.3° the wall-normal velocity reaches 6% of the centreline speed, and the net cross-flow ∫u<sub>x</sub> dA equals 8.7% of Q. For any real in-plane flow that integral is exactly zero, because continuity and an impermeable wall give ∫u<sub>x</sub> dA = ∮ x (u·n) ds = 0.</p>
+      <p>This is what makes extra paths useless in the thesis. The meter is faithfully integrating a cross-flow that cannot exist. Add circle-theorem image vortices at R²/d and the wall-normal velocity falls to 0.07%. At the same 17.3° swirl angle the 4-path error is then <b>+0.66%</b> rather than +9.38%, and 8 paths give <b>−0.005%</b>. For a physical flow, swirl error is a quadrature error that more paths remove.</p>
+      <p>Three things survive: the beam-projection mechanism, the exact crossed-path cancellation, and the counting argument of Section 5.5.4. What does not survive is the claim in Section 5.5.3, Table 5.2, Table 6.1 and the abstract that doubling the path count reduces the error by only 6.7%, which is "the signature of an error that is not a quadrature error".</p>
+    </div>
+    <figure>
+      <div class="plate"><img src="fig/06_swirl.png" alt="Left: streamlines of the Lamb–Oseen pair at ±0.45R with four chords. Right: error against swirl angle. The thesis pair at 4 and 8 paths rises to about 15% at 26.5 degrees, matching the thesis diamonds. The same pair with wall images stays near 1% at 4 paths and near zero at 8. Crossed paths sit on the baseline."></div>
+      <figcaption><b>Figure 6.</b> The thesis model recreated. The diamonds are Table 5.2. Solid lines show the thesis model; dashed rose lines show the same pair with wall images. The gap between them is the non-physical cross-flow.</figcaption>
+    </figure>
+
+    <div class="head" id="s55r"><p class="eyebrow">Section 5.5 · redone with impermeable swirl</p><h3>Revised Table 5.2</h3></div>
+    <div class="col stack">
+      <p>The redo keeps the thesis vortex geometry (cores of 0.30R at ±0.45R), the 45° beams and the 99th-percentile swirl angle, and changes only the wall condition. Three reference flows bracket the physics:</p>
+      <ul class="plain">
+        <li>the same pair with image vortices at R²/d, which is impermeable but slips at the wall;</li>
+        <li>the pair's stream function multiplied by (1 − r²)², which is exactly impermeable and no-slip;</li>
+        <li>the classical low-order Dean cell pair.</li>
+      </ul>
+      <p>All three have zero net cross-flow (below 0.02% of Q) and a swirl number of zero.</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Swirl angle</th><th>Thesis (leaking pair)</th><th>4 paths, image pair</th><th>4 paths, no-slip pair</th><th>8 paths, image pair</th><th>8 paths, no-slip pair</th><th>Swirl number</th></tr></thead>
+        <tbody>
+          <tr><td class="n">3.6°</td><td class="n">+1.97%</td><td class="n">+0.23%</td><td class="n">+0.120%</td><td class="n">+0.011%</td><td class="n">+0.016%</td><td class="n">−0.000</td></tr>
+          <tr><td class="n">7.1°</td><td class="n">+3.83%</td><td class="n">+0.33%</td><td class="n">+0.121%</td><td class="n">+0.007%</td><td class="n">+0.017%</td><td class="n">−0.000</td></tr>
+          <tr><td class="n">10.6°</td><td class="n">+5.68%</td><td class="n">+0.44%</td><td class="n">+0.122%</td><td class="n">+0.003%</td><td class="n">+0.018%</td><td class="n">−0.000</td></tr>
+          <tr><td class="n">17.3°</td><td class="n">+9.39%</td><td class="n">+0.66%</td><td class="n">+0.125%</td><td class="n">−0.005%</td><td class="n">+0.021%</td><td class="n">−0.000</td></tr>
+          <tr><td class="n">26.5°</td><td class="n">+15.14%</td><td class="n">+0.98%</td><td class="n">+0.128%</td><td class="n">−0.017%</td><td class="n">+0.024%</td><td class="n">−0.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="col muted" style="font-size:0.88rem">Baseline without swirl: +0.118% at 4 paths, +0.015% at 8. The low-order Dean pair returns the baseline exactly at every angle and orientation, because its chord averages are a degree-4 polynomial.</p>
+    <figure>
+      <div class="plate"><img src="fig/12_swirl_revised.png" alt="Left: streamlines of the no-slip Dean pair with four chords. Right: 4-path error against swirl angle. The thesis pair rises steeply off the chart; the image pair reaches about 1% at 28 degrees; the no-slip and low-order pairs and crossed paths stay at the 0.118% baseline."></div>
+      <figcaption><b>Figure 7.</b> Revised Table 5.2 with the bend plane as in the thesis. With the wall respected, the swirl error stays within or near the ±0.5% band up to 26.5°.</figcaption>
+    </figure>
+    <div class="col stack">
+      <p>Orientation now matters more than intensity. With the pair stacked across the paths (0°), the no-slip pair adds almost nothing. Rotate the bend plane to 60–120° and the same swirl adds up to ±1.24 points at 4 paths. At exactly 90° the transverse component becomes odd along every chord and the contribution vanishes. At every orientation the error behaves like a quadrature error:</p>
+      <ul class="plain">
+        <li>the worst case falls to 0.10–0.12 points at 6 paths;</li>
+        <li>8 paths keep it within 0.02 points at every orientation;</li>
+        <li>crossed paths cancel it exactly, and a 2% chord offset leaves at most 0.095 points;</li>
+        <li>linearity in tan φ still holds, with the same slope at 30, 45 and 60°.</li>
+      </ul>
+    </div>
+    <figure>
+      <div class="plate"><img src="fig/13_swirl_paths.png" alt="Left: flow-rate error at 17.3 degrees against number of paths. The thesis pair plateaus at 8.74%; the three impermeable models fall to zero by 6 to 8 paths. Right: swirl contribution against bend-plane orientation at 4 paths, oscillating between about −1.24 and +1.24 points, with 8-path curves flat near zero."></div>
+      <figcaption><b>Figure 8.</b> Left: the thesis pair plateaus at its 8.74% net cross-flow, while impermeable swirl converges to zero. Right: 4-path contribution against bend orientation (solid) and 8 paths (dotted). A candidate for thesis Figure 5.2b.</figcaption>
+    </figure>
+    <div class="note ok col">
+      <p><strong>What changes in the thesis argument.</strong> Swirl is no longer a large error that extra paths cannot fix. A single-direction 4-path meter sees between 0 and about ±1.2 points at 17°, depending on bend orientation. Eight paths or crossed paths remove it. The identifiability result of Section 5.5.4 survives as an argument, but its network numbers (+4.79% against +5.68%) used the leaking flow and must be rerun.</p>
+      <p>The overall story gets cleaner. In Table 6.1, swirl moves to "removed by instrument geometry", and steady streaming is left as the only multi-percent error that responds poorly to extra paths and that the physics recovers. Replacement text for Sections 4.6, 5.5.2–5.5.4, Table 6.1 and the abstract is in <code>breakdown/revised_swirl_section.md</code>.</p>
+    </div>
+  </section>
+
+  <section id="s56">
+    <div class="head"><p class="eyebrow">Section 5.6 · reproduced</p><h2>Pulsation</h2></div>
+    <div class="col stack">
+      <p>The Womersley mode Φ = 1 − J₀(βr)/J₀(β), with β = α e<sup>3iπ/4</sup>, reproduces the thesis exactly. The 4-path amplitude error is 1.73% at α = 16. The phase error peaks at 0.74° at α = 12. The weight-to-chord-average ratio spreads by 1.75% at α = 2 and 152.6% at α = 24. Linear pulsation adds no bias to the mean (4×10⁻¹⁶). A one-scalar physics fit under 1% noise is 3.61× better than the quadrature.</p>
+      <p>One value does not reproduce. At 8 paths and α = 16 the recreation gives 0.014%, not 0.09%, and the coarse 48-node training rule does not explain the gap. The 8-path curve only reaches 0.09% near α = 24. Check which α or which error measure produced the thesis value.</p>
+    </div>
+    <figure>
+      <div class="plate"><img src="fig/07_womersley.png" alt="Left: Womersley amplitude profiles for alpha 2, 5, 10, 16. Middle: amplitude error against alpha, 1.73% at 16 for 4 paths. Right: phase error, peaking at 0.74 degrees at alpha 12."></div>
+      <figcaption><b>Figure 9.</b> Thesis Figure 5.3 and the numbers in Section 5.6.3.</figcaption>
+    </figure>
+    <figure>
+      <div class="plate"><img src="fig/08_pulsation.png" alt="Left: true and metered Q over two periods with identical means. Right: histograms over 4000 noisy trials; meter rms 1.81%, physics fit rms 0.50%."></div>
+      <figcaption><b>Figure 10.</b> Sections 5.6.2 and 5.6.4. The mean is untouched, and the physics fit is 3.6× better on the oscillating amplitude.</figcaption>
+    </figure>
+  </section>
+
+  <section id="s57">
+    <div class="head"><p class="eyebrow">Section 5.7 · partly reproducible</p><h2>Steady streaming</h2></div>
+    <div class="col stack">
+      <p>The structural claims hold. Building S = 2 Re[ū₁·∇ŵ₁] on a polar grid, the azimuthal mean of the source is 3×10⁻¹² of |S| when ŵ₁ is axisymmetric, the "twelve orders" of Section 5.7.2. It becomes 14% of |S| once ŵ₁ is displaced. Solving (1/r)(rW′)′ = S̄ gives a profile that is clearly not parabolic, and a two-parameter fit recovers both amplitudes exactly.</p>
+      <p>The magnitudes do not reproduce. The thesis never states the oscillating fields û₁ and ŵ₁, their Womersley number, the distortion, or how the streaming parameter is formed. Using the thesis's own ingredients gives a shape error of +1.41% / +0.11% (thesis +5.25% / +0.84%), a 90° phase ratio of 103% (thesis 10%) and a condition number of 898 (thesis 38.5). Those differences mean the thesis used fields other than these. An examiner cannot regenerate the headline result from the text as it stands.</p>
+    </div>
+    <div class="note col">
+      <p><strong>Table 5.3 is internally inconsistent.</strong> With the streaming shape fixed, the total error must equal the streaming share times the shape error. The four rows imply shape errors of 5.49%, 5.75%, 5.76% and 5.25%. Only the P = 3 row matches the 5.25% quoted in the text. With 5.25% throughout, the rows should read +0.12, +0.44, +0.96 and +1.58%.</p>
+      <p>The sign also needs checking. The streaming share is negative, so a meter that over-reads the streaming shape by +5.25% should give a negative total error, but the table lists positive values. The band-crossing value P ≈ 1.1 is consistent with 5.25% (it comes out at 1.13), but the streaming share there is about 9.3%, not the 8% quoted in Section 7.2. Table 5.4 is self-consistent: the meter RMS values match a 1.58% bias plus noise, and the physics RMS is a constant 0.487 times the noise level.</p>
+    </div>
+    <figure>
+      <div class="plate"><img src="fig/09_streaming.png" alt="Left: map of the streaming source S over the cross-section. Middle: the resulting streaming shape compared with a parabola. Right: Table 5.3 total error against streaming share, with lines for 5.25% and 5.75% shape error; three points sit on the 5.75% line and one on the 5.25% line."></div>
+      <figcaption><b>Figure 11.</b> Left and middle: streaming from the thesis's own ingredients (magnitudes not comparable to the thesis). Right: the Table 5.3 check. The P = 0.3, 1 and 2 rows follow a 5.75% shape error; only P = 3 follows 5.25%.</figcaption>
+    </figure>
+  </section>
+
+  <section id="edits">
+    <div class="head"><p class="eyebrow">Before submission</p><h2>Edits the recreation points to</h2></div>
+    <ol class="plain col">
+      <li><b>Swirl (5.5.2, 5.5.3, Table 5.2, Table 6.1, abstract, 7.1).</b> Done here. Paste in the revised Table 5.2 and the text from <code>breakdown/revised_swirl_section.md</code>, and use Figures 7 and 8 for thesis Figure 5.2. The two-field network experiment in Section 5.5.4 still needs rerunning against the impermeable reference.</li>
+      <li><b>Specify the swirl model (4.6).</b> State the vortex positions and core radius (the recreation suggests ±0.45R and 0.30R) and define the swirl angle as the 99th percentile of arctan(|u⊥|/w) over the cross-section.</li>
+      <li><b>Specify the streaming model (5.7).</b> Give û₁, ŵ₁, α, the azimuthal distortion and the definition of the streaming parameter. Without them, the headline 5.25% cannot be reproduced from the thesis.</li>
+      <li><b>Fix Table 5.3.</b> Recompute the rows from one shape error and check the sign of the total error. Change "eight per cent" in Section 7.2 to about 9%.</li>
+      <li><b>Check the 8-path Womersley value</b> in Section 5.6.3 (0.09% against 0.014% recreated).</li>
+      <li><b>Small clarifications:</b> name the L2 norm in Section 5.2, give the ε range behind "up to 0.56 per cent" in Section 5.4, and state how the 64-node residual in Section 5.1 is measured. The "recovering sixteen per cent" sentence in Section 5.5.4 will need rewording once the swirl numbers change.</li>
+      <li><b>Figure placeholders.</b> Figure 2 here maps onto thesis Figure 2.1, Figure 4 onto 5.1, Figures 7 and 8 onto 5.2, and Figure 9 onto 5.3. Figure 5.4 should wait until the streaming model is fixed.</li>
+      <li><b>References 13–15</b> still need confirming, as the thesis's own note says.</li>
+    </ol>
+  </section>
+
+  <footer>
+    All figures and numbers come from <code>breakdown/make_figures.py</code> and <code>breakdown/ufm_core.py</code> (numpy, scipy, matplotlib), with every value written to <code>breakdown/results.json</code>. Chord integrals use 300–1200 Gauss–Legendre nodes graded toward the wall, except where the plain training rule is being tested. Nothing here retrains a network: the network results in Sections 5.4 and 5.5.4 are listed as not rerun.
+  </footer>
+</main>

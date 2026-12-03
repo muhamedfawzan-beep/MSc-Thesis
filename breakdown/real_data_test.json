@@ -1,0 +1,372 @@
+{
+ "kth_field": {
+  "station": "about 0.67 D after a 90-degree bend, Rc/D = 1.58, Re = 34 000, stereo PIV",
+  "bulk_of_rebuilt_field_over_Ub": 0.8923240683249666,
+  "distortion_rms_pct_of_mean": 28.09430449405857,
+  "share_of_distortion_energy": {
+   "axisymmetric (m = 0)": 0.2620129510257079,
+   "lopsided (m = 1)": 0.6552827979813907,
+   "two-lobed (m = 2)": 0.08270425099290159
+  },
+  "centre_velocity_over_bulk": 0.7957340351827878,
+  "prior_rms_pct_at_0.67D": 20.685364966682496,
+  "prior_share_of_energy": {
+   "m = 0": 0.09881147403859372,
+   "m = 1": 0.49744889228401334,
+   "m = 2": 0.19762294807718747,
+   "m >= 3": 0.20611668560020538
+  }
+ },
+ "kth_meters": {
+  "1 path (diameter)": {
+   "errors_pct_by_chord_direction": {
+    "0 deg": -15.8037790910573,
+    "45 deg": -9.288893547602207,
+    "90 deg": -2.7740080041471438,
+    "135 deg": -9.288893547602207
+   },
+   "spread_pct": 10.368481574504825,
+   "predicted_sd_pct_at_0.67D": 8.244411815294551,
+   "fitted_sd_pct_at_0.67D": 9.788336773642145
+  },
+  "2 paths": {
+   "errors_pct_by_chord_direction": {
+    "0 deg": 4.59648656633056,
+    "45 deg": 3.6390891116650392,
+    "90 deg": 2.6816916569995186,
+    "135 deg": 3.6390891116650392
+   },
+   "spread_pct": 3.701523268296318,
+   "predicted_sd_pct_at_0.67D": 4.911328688371169,
+   "fitted_sd_pct_at_0.67D": 5.976359200679846
+  },
+  "4 paths": {
+   "errors_pct_by_chord_direction": {
+    "0 deg": 0.7093784953440485,
+    "45 deg": 0.9061913864385485,
+    "90 deg": 1.1030042775330262,
+    "135 deg": 0.9061913864385485
+   },
+   "spread_pct": 0.9168154044876723,
+   "predicted_sd_pct_at_0.67D": 1.7257527888957989,
+   "fitted_sd_pct_at_0.67D": 2.4222279058439327
+  },
+  "8 paths": {
+   "errors_pct_by_chord_direction": {
+    "0 deg": 0.05122484864994448,
+    "45 deg": 0.013745855235347548,
+    "90 deg": -0.023733138179260482,
+    "135 deg": 0.013745855235325344
+   },
+   "spread_pct": 0.02985441357382206,
+   "predicted_sd_pct_at_0.67D": 0.2183149830940809,
+   "fitted_sd_pct_at_0.67D": 0.49521763605639996
+  },
+  "4 + 4 paths, crossed": {
+   "error_pct": 0.9061913864385374
+  },
+  "4 paths, Bayesian": {
+   "0 deg": {
+    "error_pct": 1.9777345048361816,
+    "stated_sd_pct": 1.6629879595844765
+   },
+   "90 deg": {
+    "error_pct": 1.1455461652966292,
+    "stated_sd_pct": 1.6629879595844832
+   }
+  },
+  "error_split_pct": {
+   "1 path (diameter)": {
+    "ring-shaped part only (m = 0)": -9.288893547602218,
+    "ring + two-lobed (m = 0, 2)": -15.8037790910573,
+    "everything rebuilt (m = 0, 1, 2)": -15.8037790910573
+   },
+   "4 paths": {
+    "ring-shaped part only (m = 0)": 0.9061913864385485,
+    "ring + two-lobed (m = 0, 2)": 0.7093784953440485,
+    "everything rebuilt (m = 0, 1, 2)": 0.7093784953440485
+   },
+   "8 paths": {
+    "ring-shaped part only (m = 0)": 0.013745855235347548,
+    "ring + two-lobed (m = 0, 2)": 0.05122484864992227,
+    "everything rebuilt (m = 0, 1, 2)": 0.05122484864994448
+   }
+  }
+ },
+ "kth_single_path_vs_Ub": {
+  "Re 14000": {
+   "hot-wire": -18.880369942065876,
+   "PIV": -26.46434635021233
+  },
+  "Re 24000": {
+   "hot-wire": -16.60657973913007,
+   "PIV": -22.034221960254808
+  },
+  "Re 34000": {
+   "hot-wire": -17.604607649853165,
+   "PIV": -24.34764457300456
+  },
+  "thesis_prior_sd_pct_at_0.67D": 8.244411815294551
+ },
+ "meter_tests_vs_thesis_prior": [
+  {
+   "test": "Vulovic 1995, 5-path meter, single 90 deg bend",
+   "distance_D": 2,
+   "observed_abs_shift_pct": "2.0",
+   "thesis_prior_predicts_sd_pct": 0.801,
+   "ratio_observed_to_predicted": 2.5
+  },
+  {
+   "test": "Vulovic 1995, 5-path meter, single 90 deg bend",
+   "distance_D": 5,
+   "observed_abs_shift_pct": "0.7",
+   "thesis_prior_predicts_sd_pct": 0.2,
+   "ratio_observed_to_predicted": 2.8
+  },
+  {
+   "test": "Vulovic 1995, 5-path meter, single 90 deg bend",
+   "distance_D": 10,
+   "observed_abs_shift_pct": "< 0.3",
+   "thesis_prior_predicts_sd_pct": 0.036,
+   "ratio_observed_to_predicted": null
+  },
+  {
+   "test": "Grimley 1997, M3 4-path, two in-plane elbows",
+   "distance_D": 10,
+   "observed_abs_shift_pct": "< 0.25",
+   "thesis_prior_predicts_sd_pct": 0.036,
+   "ratio_observed_to_predicted": null
+  },
+  {
+   "test": "Grimley 1997, M3 4-path, two in-plane elbows",
+   "distance_D": 19,
+   "observed_abs_shift_pct": "< 0.25",
+   "thesis_prior_predicts_sd_pct": 0.006,
+   "ratio_observed_to_predicted": null
+  },
+  {
+   "test": "Grimley 1997, M3 4-path, two out-of-plane elbows",
+   "distance_D": 10,
+   "observed_abs_shift_pct": "0.4",
+   "thesis_prior_predicts_sd_pct": 0.036,
+   "ratio_observed_to_predicted": 2.6
+  },
+  {
+   "test": "Grimley 1997, M2 single path, single elbow",
+   "distance_D": 10,
+   "observed_abs_shift_pct": "2.1",
+   "thesis_prior_predicts_sd_pct": 1.898,
+   "ratio_observed_to_predicted": 1.1
+  },
+  {
+   "test": "Grimley 1997, M2 single path, single elbow",
+   "distance_D": 19,
+   "observed_abs_shift_pct": "2.1",
+   "thesis_prior_predicts_sd_pct": 0.501,
+   "ratio_observed_to_predicted": 4.0
+  },
+  {
+   "test": "Grimley 1997, M2 single path, single elbow, rotated 90 deg",
+   "distance_D": 19,
+   "observed_abs_shift_pct": "3.4",
+   "thesis_prior_predicts_sd_pct": 0.501,
+   "ratio_observed_to_predicted": 6.5
+  },
+  {
+   "test": "Grimley 1997, M2 single path, two out-of-plane elbows",
+   "distance_D": 10,
+   "observed_abs_shift_pct": "2.0",
+   "thesis_prior_predicts_sd_pct": 1.898,
+   "ratio_observed_to_predicted": 1.1
+  },
+  {
+   "test": "Grimley 1997, M2 single path, two out-of-plane elbows",
+   "distance_D": 19,
+   "observed_abs_shift_pct": "2.0",
+   "thesis_prior_predicts_sd_pct": 0.501,
+   "ratio_observed_to_predicted": 3.8
+  },
+  {
+   "test": "Grimley 1997, M2 single path, two out-of-plane elbows",
+   "distance_D": 28,
+   "observed_abs_shift_pct": "2.0",
+   "thesis_prior_predicts_sd_pct": 0.133,
+   "ratio_observed_to_predicted": 10.0
+  },
+  {
+   "test": "Grimley 1997, M2 single path, two out-of-plane elbows",
+   "distance_D": 42,
+   "observed_abs_shift_pct": "1.0",
+   "thesis_prior_predicts_sd_pct": 0.017,
+   "ratio_observed_to_predicted": 6.6
+  },
+  {
+   "test": "Grimley 1997, M4 single path, single elbow",
+   "distance_D": 10,
+   "observed_abs_shift_pct": "1.75",
+   "thesis_prior_predicts_sd_pct": 1.898,
+   "ratio_observed_to_predicted": 0.9
+  },
+  {
+   "test": "Grimley 1997, M4 single path, single elbow",
+   "distance_D": 19,
+   "observed_abs_shift_pct": "1.75",
+   "thesis_prior_predicts_sd_pct": 0.501,
+   "ratio_observed_to_predicted": 3.3
+  },
+  {
+   "test": "Grimley 1997, M4 single path, two out-of-plane elbows",
+   "distance_D": 10,
+   "observed_abs_shift_pct": "3.0",
+   "thesis_prior_predicts_sd_pct": 1.898,
+   "ratio_observed_to_predicted": 1.6
+  },
+  {
+   "test": "Grimley 1997, M4 single path, two out-of-plane elbows",
+   "distance_D": 42,
+   "observed_abs_shift_pct": "< 0.25",
+   "thesis_prior_predicts_sd_pct": 0.017,
+   "ratio_observed_to_predicted": null
+  }
+ ],
+ "fit": {
+  "thesis_prior": {
+   "rms": 0.25,
+   "recovery_rate_factor": 1.0,
+   "loglik_tests": -120.40997981622878,
+   "loglik_joint": -120.85208415312209
+  },
+  "best_tests_only": {
+   "rms": 0.1949029920458095,
+   "recovery_rate_factor": 0.3695699594844582,
+   "loglik": -17.22493673138255
+  },
+  "best_joint": {
+   "rms": 0.2738612787525831,
+   "recovery_rate_factor": 0.43088693800637673,
+   "loglik": -17.220046262224134
+  },
+  "joint_region_rms": [
+   0.1949029920458095,
+   0.3848068170363039
+  ],
+  "joint_region_recovery_factor": [
+   0.3169786384922227,
+   0.5857289129250473
+  ],
+  "tests_only_ridge": {
+   "0.02": 0.07025579132418229,
+   "0.0233": 0.07025579132418229,
+   "0.0272": 0.07025579132418229,
+   "0.0317": 0.07025579132418229,
+   "0.037": 0.07025579132418229,
+   "0.0431": 0.07025579132418229,
+   "0.0502": 0.07868999268992553,
+   "0.0586": 0.07868999268992553,
+   "0.0683": 0.07868999268992553,
+   "0.0796": 0.07868999268992553,
+   "0.0928": 0.08813671916338073,
+   "0.108": 0.08813671916338073,
+   "0.126": 0.08813671916338073,
+   "0.147": 0.09871752429174097,
+   "0.172": 0.11056855411449681,
+   "0.2": 0.11056855411449681,
+   "0.233": 0.12384229899081074,
+   "0.272": 0.13870955573360905,
+   "0.317": 0.15536162529769293,
+   "0.37": 0.1949029920458095,
+   "0.431": 0.24450810317940824,
+   "0.502": 0.30673830038658734,
+   "0.586": 0.4310028404618885,
+   "0.683": 0.6056089123924054,
+   "0.796": 1.0675276526873985,
+   "0.928": 1.5,
+   "1.08": 1.5,
+   "1.26": 1.5,
+   "1.47": 1.5,
+   "1.72": 1.5,
+   "2": 1.5
+  },
+  "note": "recovery_rate_factor multiplies the eddy viscosity; 0.2 means shapes fade five times more slowly. Joint = meter tests + KTH measured distortion size at 0.67 D."
+ },
+ "fitted_prior_consequences": {
+  "1 path (diameter), 2D": {
+   "thesis_prior": 6.478131892940593,
+   "fitted_prior": 8.697761622459087
+  },
+  "1 path (diameter), 5D": {
+   "thesis_prior": 4.021010517315099,
+   "fitted_prior": 6.914402213726073
+  },
+  "1 path (diameter), 10D": {
+   "thesis_prior": 1.8981862105601937,
+   "fitted_prior": 4.899481351446759
+  },
+  "1 path (diameter), 20D": {
+   "thesis_prior": 0.43242484980481716,
+   "fitted_prior": 2.5541482952767396
+  },
+  "4 paths, 2D": {
+   "thesis_prior": 0.8011993599350209,
+   "fitted_prior": 1.6793312641872218
+  },
+  "4 paths, 5D": {
+   "thesis_prior": 0.19958442148864508,
+   "fitted_prior": 0.808602458952318
+  },
+  "4 paths, 10D": {
+   "thesis_prior": 0.036016530172925026,
+   "fitted_prior": 0.2914960448974211
+  },
+  "4 paths, 20D": {
+   "thesis_prior": 0.004961970970277162,
+   "fitted_prior": 0.05975814884990886
+  },
+  "8 paths, 2D": {
+   "thesis_prior": 0.023559620980035598,
+   "fitted_prior": 0.1685778150305007
+  },
+  "8 paths, 5D": {
+   "thesis_prior": 0.0005949676887854228,
+   "fitted_prior": 0.02049147461744286
+  },
+  "8 paths, 10D": {
+   "thesis_prior": 1.1450891402039802e-05,
+   "fitted_prior": 0.0013366448895458325
+  },
+  "8 paths, 20D": {
+   "thesis_prior": 1.0770362711915195e-07,
+   "fitted_prior": 3.2121068163563525e-05
+  }
+ },
+ "unavoidable_under_fitted_prior": {
+  "4 paths, 5D": {
+   "unavoidable_fitted": 0.7844455005868527,
+   "unavoidable_thesis": 0.19952926934721069
+  },
+  "4 paths, 10D": {
+   "unavoidable_fitted": 0.2903927768935188,
+   "unavoidable_thesis": 0.03482013113722752
+  },
+  "4 paths, 20D": {
+   "unavoidable_fitted": 0.058048626006577744,
+   "unavoidable_thesis": 0.005402797281605867
+  },
+  "8 paths, 5D": {
+   "unavoidable_fitted": 0.020465448387898592,
+   "unavoidable_thesis": 0.0005943431360148965
+  },
+  "8 paths, 10D": {
+   "unavoidable_fitted": 0.0013359791152248147,
+   "unavoidable_thesis": 4.204156446050213e-05
+  },
+  "8 paths, 20D": {
+   "unavoidable_fitted": 5.067728144347039e-05,
+   "unavoidable_thesis": 4.0822275930350485e-05
+  },
+  "4-path pair 5D + 10D, 45 deg": {
+   "unavoidable_fitted": 0.2621277881946267,
+   "unavoidable_thesis": 0.03223613896667397
+  }
+ }
+}

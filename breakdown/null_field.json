@@ -1,0 +1,374 @@
+{
+  "basis_modes": 102,
+  "prior": {
+    "rms_at_bend_exit": 0.25,
+    "spectrum_power": 1.5
+  },
+  "noise_per_path": 0.003,
+  "z_diameters": 5.0,
+  "layouts": {
+    "4 paths, 1 plane": {
+      "paths": 4,
+      "unknowns": 104,
+      "rank": 4,
+      "invisible_patterns": 100,
+      "null_field_shape_amplitude": -0.5068294533949711,
+      "null_field_max_path_reading": 9.063706704528357e-08,
+      "null_field_flux_over_pi": 1.0000009540084436,
+      "unavoidable_error_pct": 0.19952926934721069,
+      "best_processing_sd_pct": 0.2582602264816203,
+      "conventional_bias_pct": 0.11838644504664764,
+      "conventional_sd_pct": 0.2587210513815161,
+      "conventional_rms_pct": 0.28452053141863065
+    },
+    "8 paths, 1 plane": {
+      "paths": 8,
+      "unknowns": 104,
+      "rank": 8,
+      "invisible_patterns": 96,
+      "null_field_shape_amplitude": -549.037058763206,
+      "null_field_max_path_reading": 0.006100937063329148,
+      "null_field_flux_over_pi": 1.0000456994880211,
+      "unavoidable_error_pct": 0.0005943431360148965,
+      "best_processing_sd_pct": 0.1224345674729313,
+      "conventional_bias_pct": 0.015152528648965102,
+      "conventional_sd_pct": 0.12247706681901414,
+      "conventional_rms_pct": 0.12341082213909348
+    },
+    "4 + 4 paths, planes 90\u00b0 apart": {
+      "paths": 8,
+      "unknowns": 104,
+      "rank": 8,
+      "invisible_patterns": 96,
+      "null_field_shape_amplitude": 45.93634804385404,
+      "null_field_max_path_reading": 8.787649524721886e-08,
+      "null_field_flux_over_pi": 0.9999971654802248,
+      "unavoidable_error_pct": 0.14290774721853966,
+      "best_processing_sd_pct": 0.18384503957183027,
+      "conventional_bias_pct": 0.11838644504664764,
+      "conventional_sd_pct": 0.18518230304894118,
+      "conventional_rms_pct": 0.2197904359459092
+    },
+    "4 + 4 paths, planes 45\u00b0 apart": {
+      "paths": 8,
+      "unknowns": 104,
+      "rank": 8,
+      "invisible_patterns": 96,
+      "null_field_shape_amplitude": -44.61673765762818,
+      "null_field_max_path_reading": 1.1143608863450893e-07,
+      "null_field_flux_over_pi": 1.0000045522039325,
+      "unavoidable_error_pct": 0.12748977689312274,
+      "best_processing_sd_pct": 0.17247889612276174,
+      "conventional_bias_pct": 0.11838644504664764,
+      "conventional_sd_pct": 0.17277698000189,
+      "conventional_rms_pct": 0.2094450648484142
+    },
+    "2 paths, 1 plane": {
+      "paths": 2,
+      "unknowns": 104,
+      "rank": 2,
+      "invisible_patterns": 102,
+      "null_field_shape_amplitude": -1.0286706436671582,
+      "null_field_max_path_reading": 1.0569489837389603e-09,
+      "null_field_flux_over_pi": 1.0000009965768089,
+      "unavoidable_error_pct": 2.167176865234392,
+      "best_processing_sd_pct": 2.177386536947763,
+      "conventional_bias_pct": 0.7226802999903637,
+      "conventional_sd_pct": 2.1931220805049265,
+      "conventional_rms_pct": 2.309123486518731
+    },
+    "16 paths, 1 plane": {
+      "paths": 16,
+      "unknowns": 104,
+      "rank": 16,
+      "invisible_patterns": 88,
+      "null_field_shape_amplitude": 11.502510786056519,
+      "null_field_max_path_reading": 1.322004352798309,
+      "null_field_flux_over_pi": 0.9999999743656433,
+      "unavoidable_error_pct": 2.970458497217213e-05,
+      "best_processing_sd_pct": 0.08903911972203611,
+      "conventional_bias_pct": 0.0015987128311856225,
+      "conventional_sd_pct": 0.08911349405741562,
+      "conventional_rms_pct": 0.0891278335080442
+    }
+  },
+  "distance_sweep_D": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    10,
+    15,
+    20,
+    30
+  ],
+  "distance": {
+    "4 paths, 1 plane": {
+      "unavoidable": [
+        1.3577436595477266,
+        0.7762228421092823,
+        0.47321793009091295,
+        0.19952926934721069,
+        0.09297154136502599,
+        0.03482013113722752,
+        0.01170666857726099,
+        0.005402797281605867,
+        0.0012365984423798166
+      ],
+      "best": [
+        1.3671842119776285,
+        0.7928732931304114,
+        0.5004064145712522,
+        0.2582602264816203,
+        0.18886162758281705,
+        0.16800144417364982,
+        0.16444813155567367,
+        0.16398363974703256,
+        0.16385470023211635
+      ],
+      "conventional_rms": [
+        1.4263935454812815,
+        0.8273238950051458,
+        0.5233802824279442,
+        0.28452053141863065,
+        0.22323360200898887,
+        0.20572769223934897,
+        0.2028638806656777,
+        0.20260379853720312,
+        0.20254594636227377
+      ]
+    },
+    "8 paths, 1 plane": {
+      "unavoidable": [
+        0.1202998118799796,
+        0.023530588018261064,
+        0.0057834021006878365,
+        0.0005943431360148965,
+        0.00010558505131590466,
+        4.204156446050213e-05,
+        4.082431797796202e-05,
+        4.0822275930350485e-05,
+        4.081894347760583e-05
+      ],
+      "best": [
+        0.17162509742333573,
+        0.1246727674958174,
+        0.1225749154463544,
+        0.1224345674729313,
+        0.12241856529132347,
+        0.12238218188096932,
+        0.12235633996475477,
+        0.1223252948401572,
+        0.12218326677847081
+      ],
+      "conventional_rms": [
+        0.17240374011643705,
+        0.12563877144670954,
+        0.12354503129358943,
+        0.12341082213909348,
+        0.12340942796399265,
+        0.12340938804797541,
+        0.12340938751906837,
+        0.12340938751661111,
+        0.12340938751656397
+      ]
+    },
+    "4 + 4 paths, planes 90\u00b0 apart": {
+      "unavoidable": [
+        0.9348566690920522,
+        0.5206458070505899,
+        0.3182200674144438,
+        0.14290774721853966,
+        0.07132804893148098,
+        0.027657324355868883,
+        0.00789612518276087,
+        0.003235951947495816,
+        0.0007153149741940148
+      ],
+      "best": [
+        0.9416672625813086,
+        0.5329632034896087,
+        0.3382566343623049,
+        0.18384503957183027,
+        0.13617541284707066,
+        0.1192934229283313,
+        0.11622312948647096,
+        0.11596639580712102,
+        0.11591322802752477
+      ],
+      "conventional_rms": [
+        0.9927785769282078,
+        0.5702195983158078,
+        0.3690819639133207,
+        0.2197904359459092,
+        0.18059794549711314,
+        0.1681776417945851,
+        0.16607298460065323,
+        0.16592882141844775,
+        0.16590368921141224
+      ]
+    }
+  },
+  "prior_sensitivity_4path_5D": {
+    "rms=0.15, p=1.0": {
+      "unavoidable": 0.1283133438572923,
+      "best": 0.20794034455201774,
+      "conventional_rms": 0.2401894251010572
+    },
+    "rms=0.15, p=1.5": {
+      "unavoidable": 0.11971764629563315,
+      "best": 0.20299430914059174,
+      "conventional_rms": 0.23536739878833507
+    },
+    "rms=0.15, p=2.0": {
+      "unavoidable": 0.09974645689359155,
+      "best": 0.1921018672603309,
+      "conventional_rms": 0.22584546670052397
+    },
+    "rms=0.25, p=1.0": {
+      "unavoidable": 0.21356824506637645,
+      "best": 0.2689780770373432,
+      "conventional_rms": 0.29550260069139483
+    },
+    "rms=0.25, p=1.5": {
+      "unavoidable": 0.19952926934721069,
+      "best": 0.2582602264816203,
+      "conventional_rms": 0.28452053141863065
+    },
+    "rms=0.25, p=2.0": {
+      "unavoidable": 0.1660029170845994,
+      "best": 0.23356840176499447,
+      "conventional_rms": 0.262207817412146
+    },
+    "rms=0.4, p=1.0": {
+      "unavoidable": 0.34141632481088013,
+      "best": 0.3785226460906207,
+      "conventional_rms": 0.3994332585489921
+    },
+    "rms=0.4, p=1.5": {
+      "unavoidable": 0.3192467074988109,
+      "best": 0.3589035451212432,
+      "conventional_rms": 0.3784707402699466
+    },
+    "rms=0.4, p=2.0": {
+      "unavoidable": 0.26539096909921794,
+      "best": 0.3121759926192409,
+      "conventional_rms": 0.33467996418448154
+    }
+  },
+  "noise_sweep": {
+    "4 paths, 1 plane, 2D, noise 0.0005": {
+      "conventional_rms": 0.8113043986362238,
+      "best": 0.7766902335221547,
+      "unavoidable": 0.7762228421092823
+    },
+    "4 paths, 1 plane, 2D, noise 0.001": {
+      "conventional_rms": 0.8126898715047968,
+      "best": 0.7780907079787152,
+      "unavoidable": 0.7762228421092823
+    },
+    "4 paths, 1 plane, 2D, noise 0.003": {
+      "conventional_rms": 0.8273238950051458,
+      "best": 0.7928732931304114,
+      "unavoidable": 0.7762228421092823
+    },
+    "8 paths, 1 plane, 2D, noise 0.0005": {
+      "conventional_rms": 0.03466651925570214,
+      "best": 0.031148742017716908,
+      "unavoidable": 0.023530588018261064
+    },
+    "8 paths, 1 plane, 2D, noise 0.001": {
+      "conventional_rms": 0.04951532648892563,
+      "best": 0.047115327094127295,
+      "unavoidable": 0.023530588018261064
+    },
+    "8 paths, 1 plane, 2D, noise 0.003": {
+      "conventional_rms": 0.12563877144670954,
+      "best": 0.1246727674958174,
+      "unavoidable": 0.023530588018261064
+    },
+    "4 paths, 1 plane, 5D, noise 0.0005": {
+      "conventional_rms": 0.23388444325935942,
+      "best": 0.20139287387936247,
+      "unavoidable": 0.19952926934721069
+    },
+    "4 paths, 1 plane, 5D, noise 0.001": {
+      "conventional_rms": 0.23864604081932742,
+      "best": 0.2068827446711231,
+      "unavoidable": 0.19952926934721069
+    },
+    "4 paths, 1 plane, 5D, noise 0.003": {
+      "conventional_rms": 0.28452053141863065,
+      "best": 0.2582602264816203,
+      "unavoidable": 0.19952926934721069
+    },
+    "8 paths, 1 plane, 5D, noise 0.0005": {
+      "conventional_rms": 0.025434183448919047,
+      "best": 0.02041962842014007,
+      "unavoidable": 0.0005943431360148965
+    },
+    "8 paths, 1 plane, 5D, noise 0.001": {
+      "conventional_rms": 0.043553388934893404,
+      "best": 0.04082539074385442,
+      "unavoidable": 0.0005943431360148965
+    },
+    "8 paths, 1 plane, 5D, noise 0.003": {
+      "conventional_rms": 0.12341082213909348,
+      "best": 0.1224345674729313,
+      "unavoidable": 0.0005943431360148965
+    }
+  },
+  "goal_oriented_layout_4path_5D": {
+    "Gauss-Chebyshev": {
+      "offsets": [
+        0.809,
+        0.309,
+        -0.309,
+        -0.809
+      ],
+      "flow_rate_sd_pct": 0.2582602264816203,
+      "field_rms_err_pct": 8.61328974608426
+    },
+    "chosen for flow rate": {
+      "offsets": [
+        -0.8583,
+        -0.3725,
+        0.117,
+        0.5983
+      ],
+      "flow_rate_sd_pct": 0.15805862076754737,
+      "field_rms_err_pct": 8.559324695928904
+    },
+    "chosen for the field": {
+      "offsets": [
+        -0.6036,
+        -0.1978,
+        0.1978,
+        0.6035
+      ],
+      "flow_rate_sd_pct": 0.30582674547333344,
+      "field_rms_err_pct": 8.484877083172684
+    }
+  },
+  "bayes_weights_vs_gc": {
+    "offsets": [
+      0.8090169943749475,
+      0.30901699437494745,
+      -0.30901699437494734,
+      -0.8090169943749473
+    ],
+    "gc_weights_over_pi": [
+      0.1381966011250105,
+      0.36180339887498947,
+      0.3618033988749895,
+      0.13819660112501056
+    ],
+    "bayes_weights": [
+      0.13905049642174297,
+      0.3605117382832381,
+      0.36051173828323807,
+      0.139050496421743
+    ]
+  }
+}

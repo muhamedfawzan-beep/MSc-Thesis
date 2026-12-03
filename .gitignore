@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Downloaded journal papers (publisher copyright; kept locally only)
+Papers/
+
+# Python caches and environments
+__pycache__/
+*.pyc
+.venv/
+
+# LaTeX build log and raw tool export (regenerable)
+thesis_pdf/thesis.log
+thesis_pdf/export_raw.txt
+
+# Private working record (kept locally only)
+Thesis reformulation — conversation record.pdf
